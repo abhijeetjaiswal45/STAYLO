@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  application:
+    name: staylo-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/staylo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+staylo:
+  places-provider: ${PLACES_PROVIDER:geoapify}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:staylo-dev-only-secret-key-please-override-in-production-env-256bit}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  geoapify:
+    api-key: ${GEOAPIFY_API_KEY:}
+    geocoding-base-url: https://api.geoapify.com/v1/geocode/search
+    places-base-url: https://api.geoapify.com/v2/places
+    place-details-base-url: https://api.geoapify.com/v2/place-details
+    routing-base-url: https://api.geoapify.com/v1/routing
+  google-maps:
+    api-key: ${GOOGLE_MAPS_SERVER_API_KEY:}
+    places-base-url: https://places.googleapis.com/v1
+    geocoding-base-url: https://maps.googleapis.com/maps/api/geocode/json
+    routes-base-url: https://routes.googleapis.com/directions/v2:computeRoutes
